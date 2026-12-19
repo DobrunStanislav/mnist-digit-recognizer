@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNIST Digit Recognizer · TensorFlow.js</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="kicker">Екзаменаційний проєкт · Завдання 1 (варіант 1.7)</div>
+      <h1>Розпізнавання рукописних цифр (MNIST + TF.js)</h1>
+      <p class="sub">3-шарова згорткова нейронна мережа (CNN) у браузері: малюйте цифру, завантажте зображення або увімкніть автопрогноз у реальному часі.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Полотно для малювання</h3>
+        <div class="canvas-wrap">
+          <canvas id="drawCanvas" width="280" height="280"></canvas>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="realtimeToggle" checked>
+          <span>Автоматично розпізнавати під час малювання (realtime)</span>
+        </label>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="predictBtn" type="button">Розпізнати</button>
+          <button id="clearBtn" type="button">Очистити</button>
+        </div>
+
+        <div class="upload-row">
+          <div class="upload-label">Завантажити фото цифри:</div>
+          <label class="file-btn" for="imageUpload">🖼️ Обрати зображення</label>
+          <input type="file" id="imageUpload" accept="image/*">
+        </div>
+
+        <div class="upload-row">
+          <div class="upload-label">Модель TF.js (або автозавантаження з <code>./model/model.json</code>):</div>
+          <label class="file-btn" for="modelFiles">📂 Обрати model.json + .bin</label>
+          <input type="file" id="modelFiles" multiple accept=".json,.bin">
+        </div>
+
+        <div class="model-status" id="modelStatus">Ініціалізація TensorFlow.js...</div>
+      </div>
+
+      <div class="card">
+        <div class="result-head">
+          <div>
+            <div class="muted-small">Розпізнана цифра</div>
+            <div class="big-digit" id="topDigit">—</div>
+            <div class="muted-small" id="topConf">Намалюйте цифру або завантажте зображення</div>
+            <div class="muted-small" id="backendInfo" style="margin-top:0.35rem;">Backend: —</div>
+          </div>
+          <div class="preview-box">
+            <canvas id="previewCanvas" width="28" height="28"></canvas>
+            <div class="muted-small" style="margin-top:0.25rem;">Вхід 28×28</div>
+          </div>
+        </div>
+
+        <div class="bars" id="probBars"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
