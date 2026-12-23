@@ -32,9 +32,3 @@ python -m http.server 8000 --directory web
 | Архітектура | CNN (3 шари Conv2D) + Dropout |
 | Датасет | MNIST (60 000 train / 10 000 test) |
 | Test Accuracy | *вставте результат після запуску notebook 02* |
-
-## 👤 Автор
-**Добрун Станіслав Сергійович** (група Ім-26, КДПУ) — [GitHub](https://github.com/DobrunStanislav)
-
-## 📄 Ліцензія
-MIT License
